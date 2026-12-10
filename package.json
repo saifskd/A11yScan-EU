@@ -1,0 +1,29 @@
+{
+  "name": "a11yscan-eu",
+  "version": "1.0.0",
+  "description": "AI accessibility checker for EU online shops (European Accessibility Act / EN 301 549 / WCAG 2.1 AA) with Stripe usage-based billing.",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "accessibility",
+    "eaa",
+    "wcag",
+    "axe-core",
+    "stripe",
+    "gemini"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "axe-core": "^4.10.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsdom": "^26.0.0",
+    "stripe": "^18.0.0"
+  }
+}

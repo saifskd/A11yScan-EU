@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — A11yScan EU</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">A11y</span>
+        <span>A11yScan EU</span>
+      </a>
+      <nav class="nav-links" aria-label="Dashboard navigation">
+        <a href="/">Overview</a>
+        <div id="user-pill" class="user-pill hidden">
+          <span id="user-email-display"></span>
+          <button type="button" id="logout-btn" class="btn btn-ghost btn-sm">Sign out</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="dash-main">
+    <div class="container">
+      <!-- Live status announcements for screen readers -->
+      <div id="live-announcer" class="sr-only" aria-live="polite" style="position:absolute;left:-9999px;"></div>
+
+      <!-- Missing env config warning -->
+      <div id="config-banner" class="banner banner-warning hidden" role="alert">
+        <div>
+          <strong>Server configuration incomplete:</strong>
+          <span id="config-banner-text"></span>
+        </div>
+      </div>
+
+      <!-- Sign-in Gate -->
+      <section id="auth-section" class="auth-card hidden" aria-labelledby="auth-heading">
+        <span class="badge badge-eu">Test Mode Access</span>
+        <h2 id="auth-heading" style="margin-top: 0.75rem;">Sign in to A11yScan EU</h2>
+        <p style="color: var(--text-muted); margin-top: 0;">
+          Enter a synthetic or test email address to create your workspace and test metered billing.
+        </p>
+        <form id="auth-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="email-input">Test or work email</label>
+            <input
+              id="email-input"
+              name="email"
+              type="email"
+              class="form-input"
+              placeholder="shop-owner@example.eu"
+              autocomplete="email"
+              required
+            />
+            <div class="form-help">No password needed. Stored via a signed HTTP-only session cookie.</div>
+          </div>
+          <div id="auth-error" class="banner banner-danger hidden" role="alert"></div>
+          <button type="submit" id="auth-submit-btn" class="btn btn-primary" style="width: 100%;">
+            Continue to Dashboard
+          </button>
+        </form>
+      </section>
+
+      <!-- Authenticated Dashboard -->
+      <div id="dashboard-section" class="hidden">
+        <div class="dash-top">
+          <div>
+            <h1>Compliance Dashboard</h1>
+            <p>Scan EU storefront pages, inspect EAA violations, and track Stripe metered usage.</p>
+          </div>
+          <div class="dash-actions">
+            <button type="button" id="subscribe-top-btn" class="btn btn-primary hidden">Subscribe (Test Mode)</button>
+            <button type="button" id="manage-billing-btn" class="btn btn-secondary">Manage billing</button>
+            <button
+              type="button"
+              id="simulate-usage-btn"
+              class="btn btn-secondary"
+              title="Demo only: sends 1200 + 800 simulated page events to Stripe"
+            >
+              Simulate usage <span class="badge badge-demo">Simulated usage</span>
+            </button>
+            <button type="button" id="download-report-btn" class="btn btn-secondary" disabled>
+              Download report
+            </button>
+          </div>
+        </div>
+
+        <!-- Billing / Checkout / Action Notification Banner -->
+        <div id="status-banner" class="banner hidden" role="status">
+          <div id="status-banner-message"></div>
+          <div id="status-banner-actions"></div>
+        </div>
+
+        <!-- Top Stats Cards -->
+        <section class="stats-grid" aria-label="Monthly billing and usage summary">
+          <article class="stat-card">
+            <div class="stat-label">Pages scanned this month</div>
+            <div class="stat-value" id="stat-pages">—</div>
+            <div class="stat-sub" id="stat-pages-sub">Loading usage...</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-label">Estimated monthly bill</div>
+            <div class="stat-value" id="stat-bill">—</div>
+            <div class="stat-sub" id="stat-bill-sub">Loading Stripe preview...</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-label">Subscription status</div>
+            <div class="stat-value" id="stat-status-wrap">
+              <span id="stat-status-badge" class="badge badge-inactive">Inactive</span>
+            </div>
+            <div class="stat-sub" id="stat-status-sub">Stripe metered recurring billing</div>
+          </article>
+        </section>
+
+        <!-- Scanner Box -->
+        <section class="scan-card" aria-labelledby="scanner-heading">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem;">
+            <h2 id="scanner-heading" style="margin: 0; font-size: 1.2rem;">Scan a page (1 billable page per scan)</h2>
+            <div class="tabs" role="tablist" aria-label="Scan input mode">
+              <button type="button" role="tab" id="tab-url" class="tab-btn" aria-selected="true" aria-controls="panel-url">
+                Page URL
+              </button>
+              <button type="button" role="tab" id="tab-html" class="tab-btn" aria-selected="false" aria-controls="panel-html">
+                Paste HTML
+              </button>
+            </div>
+          </div>
+
+          <form id="scan-form" novalidate>
+            <div id="panel-url" role="tabpanel" aria-labelledby="tab-url">
+              <label class="form-label" for="scan-url-input">Public EU shop or SaaS URL</label>
+              <div class="scan-input-row">
+                <input
+                  id="scan-url-input"
+                  name="url"
+                  type="url"
+                  class="form-input"
+                  placeholder="https://example.com"
+                />
+                <button type="submit" id="scan-submit-btn" class="btn btn-primary">
+                  <span id="scan-btn-text">Scan page</span>
+                </button>
+              </div>
+              <div class="form-help">
+                Server-side fetch blocks localhost &amp; private IPs. Each successful scan sends 1 meter event to Stripe.
+              </div>
+            </div>
+
+            <div id="panel-html" role="tabpanel" aria-labelledby="tab-html" class="hidden">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+                <label class="form-label" for="scan-html-input" style="margin: 0;">Raw HTML markup</label>
+                <button type="button" id="load-sample-html-btn" class="btn btn-ghost btn-sm">
+                  Load sample shop HTML
+                </button>
+              </div>
+              <textarea
+                id="scan-html-input"
+                name="html"
+                class="form-textarea"
+                placeholder="<html><body>...</body></html>"
+              ></textarea>
+              <div style="margin-top: 0.75rem; display: flex; justify-content: flex-end;">
+                <button type="submit" id="scan-html-submit-btn" class="btn btn-primary">
+                  <span id="scan-html-btn-text">Scan HTML</span>
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <div id="scan-error" class="banner banner-danger hidden" role="alert" style="margin-top: 1rem; margin-bottom: 0;"></div>
+        </section>
+
+        <!-- Active Scan Results -->
+        <section id="results-section" class="results-card" aria-labelledby="results-heading">
+          <h2 id="results-heading" style="margin: 0 0 1rem; font-size: 1.2rem;">Audit Results</h2>
+
+          <div id="results-empty" class="empty-state">
+            <strong>No scan selected yet</strong>
+            <p style="margin: 0.35rem 0 0;">Enter a URL or paste HTML above to inspect EN 301 549 / WCAG 2.1 AA issues.</p>
+          </div>
+
+          <div id="results-loading" class="empty-state hidden">
+            <strong>Scanning page with axe-core &amp; Gemini AI...</strong>
+            <p style="margin: 0.35rem 0 0;">Fetching markup, checking WCAG 2.1 AA rules, and generating EU compliance fixes.</p>
+          </div>
+
+          <div id="results-content" class="hidden">
+            <div class="results-summary">
+              <div class="score-block">
+                <div class="score-ring-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 88 88">
+                    <circle cx="44" cy="44" r="37" fill="none" stroke="#e2e8f0" stroke-width="8" />
+                    <circle
+                      id="score-ring-arc"
+                      cx="44"
+                      cy="44"
+                      r="37"
+                      fill="none"
+                      stroke="#1d4ed8"
+                      stroke-width="8"
+                      stroke-linecap="round"
+                      stroke-dasharray="232.48"
+                      stroke-dashoffset="232.48"
+                    />
+                  </svg>
+                  <div class="score-ring-text">
+                    <div id="result-score-num">0</div>
+                    <span>/ 100</span>
+                  </div>
+                </div>
+                <div>
+                  <div style="font-weight: 700; font-size: 1.05rem;" id="result-target"></div>
+                  <div style="font-size: 0.85rem; color: var(--text-muted);" id="result-meta"></div>
+                </div>
+              </div>
+
+              <div class="severity-row" id="result-severity-badges"></div>
+            </div>
+
+            <div id="result-ai-notice" class="banner banner-info hidden" role="status"></div>
+            <div id="issues-list" class="issues-list"></div>
+          </div>
+        </section>
+
+        <!-- Scan History Table -->
+        <section class="results-card" aria-labelledby="history-heading">
+          <h2 id="history-heading" style="margin: 0 0 1rem; font-size: 1.2rem;">Scan History</h2>
+          <div id="history-empty" class="empty-state">
+            No pages scanned yet. Your completed audits will appear here.
+          </div>
+          <div id="history-table-wrap" class="table-wrap hidden">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Target URL / Source</th>
+                  <th scope="col">Date</th>
+                  <th scope="col">Score</th>
+                  <th scope="col">Issues</th>
+                  <th scope="col">Metered</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody id="history-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>A11yScan EU</strong> &mdash; Test Mode Billing &amp; EAA Compliance</div>
+      <div>Test card: <code>4242 4242 4242 4242</code> &bull; Failure test card: <code>4000 0000 0000 0002</code></div>
+    </div>
+  </footer>
+
+  <script src="/js/dashboard.js" type="module"></script>
+</body>
+</html>

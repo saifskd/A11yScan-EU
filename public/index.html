@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A11yScan EU — EU Accessibility Act Compliance, Priced Per Page</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">A11y</span>
+        <span>A11yScan EU</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#how-it-works">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="/dashboard.html" class="btn btn-primary btn-sm">Open Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge badge-eu">European Accessibility Act (EAA) &bull; EN 301 549 &bull; WCAG 2.1 AA</span>
+          <h1>EU Accessibility Act compliance, priced per page</h1>
+          <p class="hero-lead">
+            Built for EU online shops and SaaS teams. Paste any storefront URL or HTML snippet to run an instant axe-core + AI accessibility audit with plain-English explanations and ready-to-copy code fixes.
+          </p>
+          <div class="hero-actions">
+            <a href="/dashboard.html" class="btn btn-primary btn-lg" id="start-test-btn">Start free test</a>
+            <a href="#pricing" class="btn btn-secondary btn-lg">See per-page pricing</a>
+          </div>
+          <p class="hero-note">
+            Stripe Test Mode enabled &bull; Pay only for pages you scan &bull; Export auditor-ready reports
+          </p>
+        </div>
+
+        <aside class="hero-preview-card" aria-label="Sample accessibility audit preview">
+          <div class="preview-header">
+            <div>
+              <strong>shop.example.eu/checkout</strong>
+              <div style="font-size: 0.82rem; color: var(--text-muted);">WCAG 2.1 AA &bull; 1 page scanned</div>
+            </div>
+            <div class="preview-score" aria-label="Sample score 74 out of 100">74/100</div>
+          </div>
+          <div class="severity-row" style="margin-bottom: 0.75rem;">
+            <span class="badge badge-critical">1 Critical</span>
+            <span class="badge badge-serious">2 Serious</span>
+            <span class="badge badge-moderate">1 Moderate</span>
+          </div>
+          <div class="preview-issue">
+            <strong>Checkout button lacks accessible label</strong>
+            <p>Screen-reader shoppers hear "button" with no purpose. EN 301 549 / WCAG 4.1.2 requires a clear name.</p>
+          </div>
+          <div class="preview-issue" style="border-left-color: var(--primary);">
+            <strong>Ready-to-copy fix generated</strong>
+            <p><code>&lt;button type="submit" aria-label="Complete EU order"&gt;Pay now&lt;/button&gt;</code></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <h2>How it works in 3 steps</h2>
+          <p>Go from raw storefront URL to verified EN 301 549 fixes in under 15 seconds.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="card">
+            <div class="step-num" aria-hidden="true">1</div>
+            <h3>Paste a URL or HTML</h3>
+            <p>Enter your EU product, cart, or checkout page URL (or paste pre-release HTML). Our server safely fetches and renders the DOM.</p>
+          </article>
+          <article class="card">
+            <div class="step-num" aria-hidden="true">2</div>
+            <h3>axe-core + Gemini AI audit</h3>
+            <p>We run industry-standard axe-core rules and translate every violation into plain English with EU Accessibility Act context.</p>
+          </article>
+          <article class="card">
+            <div class="step-num" aria-hidden="true">3</div>
+            <h3>Copy fixes &amp; export report</h3>
+            <p>Copy ready-to-paste HTML/ARIA code patches for your developers and download a print-friendly auditor report.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing" style="background: var(--surface); border-top: 1px solid var(--border-light);">
+      <div class="container">
+        <div class="section-header">
+          <h2>Simple metered pricing per page scanned</h2>
+          <p>No flat enterprise retainers. One successful scan equals one billable page on your monthly Stripe invoice.</p>
+        </div>
+
+        <div class="pricing-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+            <h3 style="margin: 0; font-size: 1.35rem;">Pay-as-you-scan Monthly Plan</h3>
+            <span class="badge badge-demo">Stripe Test Mode</span>
+          </div>
+          <p style="color: var(--text-muted); margin: 0.4rem 0 0;">
+            Metered recurring billing powered by Stripe Billing Meters (<code>pages_scanned</code>).
+          </p>
+
+          <div class="pricing-tiers">
+            <div class="tier-box">
+              <div style="font-weight: 600; color: var(--text-muted); font-size: 0.88rem;">First 100 pages / month</div>
+              <div class="tier-price">$0.05 <span>/ page</span></div>
+              <div style="font-size: 0.85rem; color: var(--text-muted);">Ideal for key checkout &amp; landing pages</div>
+            </div>
+            <div class="tier-box">
+              <div style="font-weight: 600; color: var(--text-muted); font-size: 0.88rem;">101+ pages / month</div>
+              <div class="tier-price">$0.03 <span>/ page</span></div>
+              <div style="font-size: 0.85rem; color: var(--text-muted);">Volume rate for full EU product catalogs</div>
+            </div>
+          </div>
+
+          <ul class="checklist">
+            <li>Full axe-core WCAG 2.1 AA scan</li>
+            <li>Gemini AI plain-English explanations</li>
+            <li>EN 301 549 compliance mapping</li>
+            <li>Copy-to-clipboard code fixes</li>
+            <li>Auditor-ready HTML report export</li>
+            <li>Self-serve Stripe billing portal</li>
+          </ul>
+
+          <div style="display: flex; gap: 0.85rem; flex-wrap: wrap; align-items: center;">
+            <a href="/dashboard.html" class="btn btn-primary btn-lg">Start free test</a>
+            <span style="font-size: 0.88rem; color: var(--text-muted);">
+              Sign in with any test email and subscribe with Stripe test card <code>4242&nbsp;4242&nbsp;4242&nbsp;4242</code>.
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>A11yScan EU</strong> &mdash; European Accessibility Act compliance scanner</div>
+      <div>Built for EU e-commerce &amp; SaaS &bull; Test mode demo</div>
+    </div>
+  </footer>
+
+  <script src="/js/landing.js" type="module"></script>
+</body>
+</html>
