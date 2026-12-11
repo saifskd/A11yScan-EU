@@ -134,6 +134,10 @@ body {
   font-size: 0.95rem;
 }
 
+.btn.btn-primary.btn-sm{
+color: #fff !important;
+}
+
 .nav-links a:hover {
   color: var(--text);
 }
